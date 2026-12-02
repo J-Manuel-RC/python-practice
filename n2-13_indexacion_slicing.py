@@ -1,48 +1,40 @@
 """
-Ejercicio 4 — Análisis de ventas por sucursal
-Una empresa registra sus ventas durante seis meses en cinco sucursales.
-
-Cada fila representa un mes y cada columna una sucursal.
+Ejercicio 1 — Modificación de calificaciones
+Una institución tiene las siguientes calificaciones:
 """
 
 import numpy as np
 
-ventas = np.array([
-    [1200, 1500, 1800, 1100, 1600],
-    [1350, 1450, 1900, 1250, 1700],
-    [1400, 1600, 2100, 1300, 1800],
-    [1550, 1700, 2000, 1400, 1950],
-    [1650, 1800, 2300, 1500, 2050],
-    [1750, 1900, 2500, 1600, 2200]
-])
+calificaciones = np.array([12, 15, 18, 14, 16, 11, 19, 13])
 
-"""
-Objetivos:
-1. Extrae todas las ventas de los meses 2, 3, 4 y 5.
-2. Extrae las ventas de las sucursales 1, 3 y 5 durante los seis meses.
-3. Extrae una submatriz que contenga los meses 3, 4 y 5, y las sucursales 2, 3 y 4.
-4. Extrae las ventas de los últimos tres meses de las últimas dos sucursales.
-5. Invierte el orden de los meses sin alterar el orden de las sucursales.
-Condición: utiliza slicing e indexación avanzada. No utilices bucles.
+original = calificaciones.copy()
 
-Pista: para seleccionar las sucursales 1, 3 y 5, necesitas índices no consecutivos.
-"""
+calificaciones_finales = calificaciones.copy()
+
+# Modificación individual
+calificaciones_finales[1] = 17
+
+# Modificación múltiple
+calificaciones_finales[[0, 3, 6]] = 20
+
+print("Array original:", original)
+print("Array modificado:", calificaciones_finales)
 
 resumen = f"""
-1. Extrae todas las ventas de los meses 2, 3, 4 y 5:
-{ventas[1:5, :]}
+Realiza lo siguiente:
+1. Cambia la segunda calificación por 17.
+{calificaciones_finales[1]}
 
-2. Extrae las ventas de las sucursales 1, 3 y 5 durante los seis meses:
-{ventas[: , [0, 2, 4]]}
+2. Cambia las calificaciones de los índices 0, 3 y 6 por 20.
+{calificaciones_finales[[0, 3, 6]]}
 
-3. Extrae una submatriz que contenga los meses 3, 4 y 5, y las sucursales 2, 3 y 4:
-{ventas[2:5, 1:4]}
+3. Guarda el resultado en una variable llamada calificaciones_finales.
+{calificaciones_finales}
 
-4. Extrae las ventas de los últimos tres meses de las últimas dos sucursales:
-{ventas[-3: , -2:]}
+4. Muestra el array original y el modificado.
+{original}
 
-5. Invierte el orden de los meses sin alterar el orden de las sucursales:
-{ventas[::-1, :]}
+Objetivo: practicar la modificación individual y múltiple de elementos.
 """
 
 print(resumen)
