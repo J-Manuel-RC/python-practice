@@ -8,7 +8,6 @@ import numpy as np
 calificaciones = np.array([12, 15, 18, 14, 16, 11, 19, 13])
 
 original = calificaciones.copy()
-
 calificaciones_finales = calificaciones.copy()
 
 # Modificación individual
